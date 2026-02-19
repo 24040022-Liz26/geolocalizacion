@@ -1,0 +1,217 @@
+/* evidencia.css */
+
+.evidence-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at 50% 50%, rgba(151, 167, 98, 0.15), transparent 60%), #ffffff;
+    border-radius: var(--radius);
+    margin-bottom: 40px;
+    border: 1px solid #eef2e6;
+}
+
+.evidence-hero h1 {
+    font-size: 2.5rem;
+    color: #3e4c2b;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #45522f 0%, #6b7a45 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.evidence-hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.topic-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f0f2eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.topic-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(151, 167, 98, 0.15);
+    border-color: #dbe4c5;
+}
+
+.topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.topic-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    width: 56px;
+    height: 56px;
+    background: #f4f7ec;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: var(--accent);
+    font-size: 24px;
+    border: 1px solid #e6eadb;
+}
+
+.topic-card h2 {
+    font-size: 1.5rem;
+    color: #3e4c2b;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topic-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.topic-list li {
+    position: relative;
+    padding-left: 24px;
+    color: #5c5c5c;
+    line-height: 1.6;
+}
+
+.topic-list li::before {
+    content: "•";
+    position: absolute;
+    left: 6px;
+    color: var(--accent);
+    font-size: 1.2rem;
+    top: -2px;
+}
+
+.mashup-section {
+    background: linear-gradient(135deg, #f9faf7 0%, #ffffff 100%);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid #e6eadb;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    box-shadow: var(--shadow);
+}
+
+@media (min-width: 768px) {
+    .mashup-section {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+}
+
+.mashup-content h2 {
+    font-size: 2rem;
+    color: #3e4c2b;
+    margin-bottom: 16px;
+}
+
+.mashup-content p {
+    color: #5c5c5c;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.mashup-visual {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #eef2e6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tech-pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech-pill {
+    padding: 8px 16px;
+    background: #f4f7ec;
+    color: #55603c;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid #dfe6ce;
+}
+
+.highlight-box {
+    background: #fff;
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.highlight-box strong {
+    display: block;
+    color: #3e4c2b;
+    margin-bottom: 4px;
+}
+
+.service-type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-right: 8px;
+    letter-spacing: 0.05em;
+}
+
+.type-iaas {
+    background: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #bbdefb;
+}
+
+.type-paas {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.type-saas {
+    background: #fff3e0;
+    color: #ef6c00;
+    border: 1px solid #ffe0b2;
+}

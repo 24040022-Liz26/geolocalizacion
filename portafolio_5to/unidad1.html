@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unidad 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="nav-brand">Portafolio</div>
+    <div class="nav-links">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="index.html#contacto">Contactos</a>
+    </div>
+  </nav>
+  <main class="page unit-page">
+    <header class="unit-detail-header">
+      <a class="back-link" href="index.html" aria-label="Volver al portafolio">
+        &#8592; Volver al portafolio
+      </a>
+
+      </div>
+    </header>
+
+    <section class="unit-section">
+      <div class="section-card">
+        <h2>Saber</h2>
+        <p>El Desarrollo Web Orientado a Servicios consiste en crear aplicaciones web usando servicios separados que se
+          comunican mediante APIs. Esto permite que el sistema sea más fácil de mantener, escalar y actualizar.</p>
+        <a class="evidence-btn" href="paradigma_servicios.html" style="text-decoration:none; display:inline-block;">Ver
+          evidencia</a>
+      </div>
+
+      <div class="section-card highlight">
+        <h2>Saber hacer</h2>
+        <p>Envío de correos:
+          Permite comunicar información de forma rápida y clara mediante mensajes electrónicos.
+        </p>
+        <p></p>Suscripción:
+        Consiste en registrarse a un servicio para recibir información, siguiendo las indicaciones del profesor.</p>
+        <button class="evidence-btn" id="open-evidence" type="button">Ver evidencia</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="evidence-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="evidence-title">
+      <button class="modal-close" type="button" aria-label="Cerrar" data-close-modal>&times;</button>
+      <h3 id="evidence-title">Evidencia PDF</h3>
+      <iframe src="U1-Desarrollo Web-5to.pdf" title="Evidencia PDF" loading="lazy"></iframe>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

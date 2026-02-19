@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidencia: Geolocalización - Unidad 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/evidencia.css">
+    <link rel="stylesheet" href="css/evidencia_geo.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="nav-brand">Portafolio</div>
+        <div class="nav-links">
+            <a href="index.html#inicio">Inicio</a>
+            <a href="index.html#unidades">Unidades</a>
+            <a href="unidad2.html">Unidad 2</a>
+        </div>
+    </nav>
+
+    <main class="page">
+        <header class="unit-detail-header">
+            <a class="back-link" href="unidad2.html">
+                &#8592; Volver a Unidad 2
+            </a>
+        </header>
+
+        <section class="evidence-hero">
+            <h1>🌍 Geolocalización Interactiva</h1>
+            <p>Exploración técnica sobre tecnologías de ubicación, APIs y visualización de mapas bajo estándares de
+                calidad.</p>
+        </section>
+
+        <div class="info-cards">
+            <div class="geo-card">
+                <h3>📍 ¿Qué es?</h3>
+                <p>Es la capacidad de obtener la ubicación geográfica real de un objeto o persona mediante coordenadas
+                    (latitud y longitud).</p>
+            </div>
+            <div class="geo-card">
+                <h3>📡 Tipos de Geolocalización</h3>
+                <ul>
+                    <li>GPS (Satélites)</li>
+                    <li>Torres Celulares</li>
+                    <li>Redes WiFi</li>
+                    <li>Dirección IP</li>
+                </ul>
+            </div>
+            <div class="geo-card">
+                <h3>🔗 ¿Qué es una API?</h3>
+                <p>Es un conjunto de definiciones y protocolos que se utiliza para diseñar e integrar el software de las
+                    aplicaciones.</p>
+            </div>
+        </div>
+
+        <div class="geo-container">
+            <h3>🛠️ Proceso Técnico</h3>
+            <div style="margin-top:20px;">
+                <h4 style="color:var(--accent-dark);">5 Aplicaciones clave:</h4>
+                <p style="color:var(--text-muted);">Google Maps, Uber, Rappi, Strava, Pokémon GO.</p>
+
+                <h4 style="color:var(--accent-dark); margin-top:20px;">¿Cómo generar una clave API?</h4>
+                <ul class="topic-list">
+                    <li>Acceder a la consola del proveedor (Google Cloud / Mapbox).</li>
+                    <li>Crear un proyecto y habilitar los SDKs de mapas.</li>
+                    <li>Ir a Credenciales y generar la API Key.</li>
+                    <li>Configurar restricciones (HTTP referrers) para seguridad.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="geo-container">
+            <h3>🗺️ Visualizador de Mapas en Tiempo Real</h3>
+            <p style="color:var(--text-muted); margin-bottom:20px;">Interacción con la Leaflet API utilizando el estilo
+                original del portafolio.</p>
+
+            <div class="map-controls">
+                <button id="btn-my-location" class="map-btn">📍 Mi Ubicación</button>
+                <button id="btn-random-place" class="map-btn">🎲 Lugar Aleatorio</button>
+                <button id="btn-satellite" class="map-btn">🛰️ Vista Satélite</button>
+            </div>
+
+            <div id="map"></div>
+
+            <div id="location-info" class="map-info">
+                <strong>Estado del GPS:</strong>
+                <p id="geo-status" style="margin-top:5px;">Selecciona una opción del menú superior o haz clic en el
+                    mapa.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-copyright">
+            &copy; 2026 Portafolio de Evidencias - Aplicaciones Web
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        let map;
+        let marker;
+
+        function initMap() {
+            const defaultPos = [19.4326, -99.1332]; // CDMX
+            map = L.map('map').setView(defaultPos, 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            marker = L.marker(defaultPos).addTo(map);
+            marker.bindPopup('<b>Ubicación Inicial</b>').openPopup();
+
+            map.on('click', function (e) {
+                marker.setLatLng(e.latlng);
+                document.getElementById('geo-status').innerHTML =
+                    `📍 Coordenadas: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+
+            document.getElementById('btn-my-location').addEventListener('click', () => {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(pos => {
+                        const lat = pos.coords.latitude;
+                        const lng = pos.coords.longitude;
+                        map.setView([lat, lng], 15);
+                        marker.setLatLng([lat, lng]);
+                        marker.bindPopup('<b>Tu ubicación</b>').openPopup();
+                        document.getElementById('geo-status').innerHTML = `📍 Ubicación detectada con éxito.`;
+                    });
+                }
+            });
+
+            document.getElementById('btn-satellite').addEventListener('click', function () {
+                map.eachLayer(layer => { if (layer instanceof L.TileLayer) map.removeLayer(layer); });
+                L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}').addTo(map);
+                document.getElementById('geo-status').innerHTML = `🛰️ Vista satelital activada.`;
+            });
+
+            document.getElementById('btn-random-place').addEventListener('click', () => {
+                const places = [[20.6597, -103.3496], [25.6866, -100.3161], [21.1619, -86.8515]];
+                const rand = places[Math.floor(Math.random() * places.length)];
+                map.setView(rand, 13);
+                marker.setLatLng(rand);
+                document.getElementById('geo-status').innerHTML = `🎲 Saltando a ubicación aleatoria.`;
+            });
+        });
+    </script>
+</body>
+
+</html>

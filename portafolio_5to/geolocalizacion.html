@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía completa sobre geolocalización: qué es, tipos, aplicaciones, APIs y ejemplos interactivos con mapas.">
+  <title>Geolocalización - Guía Completa e Interactiva</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS para mapas -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+        crossorigin="" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/geolocalizacion.css">
+</head>
+
+<body>
+  
+  <!-- ========================================
+       NAVEGACIÓN
+       ======================================== -->
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="nav-brand">🌍 Geolocalización</div>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#que-es">¿Qué es?</a>
+      <a href="#tipos">Tipos</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#api">API</a>
+      <a href="#mapa">Mapa Interactivo</a>
+      <a href="unidad1.html">← Volver</a>
+    </div>
+  </nav>
+
+  <!-- ========================================
+       HERO SECTION
+       ======================================== -->
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h1>🌍 Geolocalización Digital</h1>
+      <p>
+        Descubre cómo la tecnología puede determinar tu posición en el mundo real.
+        Explora los conceptos, aplicaciones y tecnologías que hacen posible la geolocalización.
+      </p>
+      <a href="#que-es" class="cta-button">Comenzar Exploración</a>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: ¿QUÉ ES GEOLOCALIZACIÓN?
+       ======================================== -->
+  <section id="que-es" class="content-section">
+    <div class="section-header">
+      <h2>¿Qué es la Geolocalización?</h2>
+      <p>Entendiendo la tecnología que nos ubica en el mundo digital</p>
+    </div>
+    
+    <div class="info-card">
+      <h3>Definición</h3>
+      <p>
+        La <strong>geolocalización</strong> es el proceso de identificar y registrar la ubicación geográfica 
+        real de un objeto o persona en el mundo físico, típicamente mediante coordenadas de latitud y longitud. 
+        Esta tecnología utiliza diversos métodos como GPS, torres de telefonía celular, señales WiFi, 
+        y direcciones IP para determinar dónde se encuentra un dispositivo o usuario.
+      </p>
+    </div>
+    
+    <div class="info-card">
+      <h3>¿Cómo funciona?</h3>
+      <p>
+        Los sistemas de geolocalización funcionan triangulando señales de múltiples fuentes. Por ejemplo:
+      </p>
+      <ul>
+        <li><strong>GPS:</strong> Utiliza satélites en órbita que envían señales a dispositivos en la Tierra</li>
+        <li><strong>Redes celulares:</strong> Calculan la posición basándose en la distancia a torres de telefonía</li>
+        <li><strong>WiFi:</strong> Identifica ubicaciones mediante puntos de acceso conocidos</li>
+        <li><strong>IP Geolocation:</strong> Estima la ubicación basándose en la dirección IP del dispositivo</li>
+      </ul>
+    </div>
+    
+    <div class="info-card">
+      <h3>Importancia en la Era Digital</h3>
+      <p>
+        La geolocalización ha revolucionado la forma en que interactuamos con el mundo digital y físico. 
+        Desde encontrar el restaurante más cercano hasta rastrear envíos, navegar en ciudades desconocidas, 
+        o incluso en emergencias médicas donde cada segundo cuenta. Es una tecnología fundamental que ha 
+        transformado industrias completas como el transporte, el comercio electrónico, y las redes sociales.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: TIPOS DE GEOLOCALIZACIÓN
+       ======================================== -->
+  <section id="tipos" class="content-section">
+    <div class="section-header">
+      <h2>Tipos de Geolocalización Más Utilizados</h2>
+      <p>Conoce las diferentes tecnologías para determinar ubicaciones</p>
+    </div>
+    
+    <div class="types-grid">
+      <div class="type-card">
+        <div class="type-icon">🛰️</div>
+        <h3>GPS (Global Positioning System)</h3>
+        <p>
+          Sistema de navegación por satélite que proporciona ubicación y tiempo en cualquier 
+          lugar de la Tierra. Precisión de hasta 5 metros. Utilizado en navegación vehicular, 
+          dispositivos móviles y relojes inteligentes.
+        </p>
+      </div>
+      
+      <div class="type-card">
+        <div class="type-icon">📡</div>
+        <h3>Geolocalización por Celular</h3>
+        <p>
+          Utiliza torres de telefonía móvil para triangular la posición de un dispositivo. 
+          Funciona incluso cuando el GPS está desactivado. Precisión variable según la 
+          densidad de torres en el área (50-1000 metros).
+        </p>
+      </div>
+      
+      <div class="type-card">
+        <div class="type-icon">📶</div>
+        <h3>Geolocalización WiFi</h3>
+        <p>
+          Identifica ubicaciones basándose en redes WiFi cercanas. Google y Apple mantienen 
+          bases de datos masivas de puntos de acceso WiFi mapeados. Excelente precisión en 
+          interiores (10-50 metros).
+        </p>
+      </div>
+      
+      <div class="type-card">
+        <div class="type-icon">🌐</div>
+        <h3>IP Geolocation</h3>
+        <p>
+          Determina la ubicación aproximada mediante la dirección IP del dispositivo. 
+          Menor precisión que otros métodos (nivel de ciudad o región). Útil para 
+          contenido localizado y análisis web.
+        </p>
+      </div>
+      
+      <div class="type-card">
+        <div class="type-icon">📍</div>
+        <h3>A-GPS (Assisted GPS)</h3>
+        <p>
+          Combina GPS con datos de red celular para obtener una ubicación más rápida y 
+          precisa. Reduce el tiempo de "primera fijación" de GPS de minutos a segundos. 
+          Usado en smartphones modernos.
+        </p>
+      </div>
+      
+      <div class="type-card">
+        <div class="type-icon">🔵</div>
+        <h3>Bluetooth Beacons</h3>
+        <p>
+          Pequeños dispositivos que transmiten señales Bluetooth para geolocalización 
+          en interiores. Precisión de hasta 1 metro. Ideal para navegación en centros 
+          comerciales, museos y aeropuertos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: APLICACIONES
+       ======================================== -->
+  <section id="aplicaciones" class="content-section">
+    <div class="section-header">
+      <h2>5 Aplicaciones que Utilizan Geolocalización</h2>
+      <p>Ejemplos reales de cómo la geolocalización mejora nuestras vidas</p>
+    </div>
+    
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon">🗺️</div>
+        <div class="app-info">
+          <h4>Google Maps</h4>
+          <p>
+            La aplicación de mapas más popular del mundo. Proporciona navegación en tiempo real, 
+            información de tráfico, rutas de transporte público y millones de puntos de interés.
+          </p>
+        </div>
+      </div>
+      
+      <div class="app-card">
+        <div class="app-icon">🚗</div>
+        <div class="app-info">
+          <h4>Uber / DiDi</h4>
+          <p>
+            Aplicaciones de transporte que conectan pasajeros con conductores. Usan geolocalización 
+            en tiempo real para rastrear vehículos, calcular tarifas y optimizar rutas.
+          </p>
+        </div>
+      </div>
+      
+      <div class="app-card">
+        <div class="app-icon">🍕</div>
+        <div class="app-info">
+          <h4>UberEats / Rappi</h4>
+          <p>
+            Plataformas de entrega de comida que utilizan geolocalización para mostrar restaurantes 
+            cercanos, rastrear repartidores y calcular tiempos de entrega estimados.
+          </p>
+        </div>
+      </div>
+      
+      <div class="app-card">
+        <div class="app-icon">📸</div>
+        <div class="app-info">
+          <h4>Instagram</h4>
+          <p>
+            Red social que permite etiquetar ubicaciones en publicaciones. Los usuarios pueden 
+            descubrir lugares nuevos y ver fotos de ubicaciones específicas de todo el mundo.
+          </p>
+        </div>
+      </div>
+      
+      <div class="app-card">
+        <div class="app-icon">🏃</div>
+        <div class="app-info">
+          <h4>Strava / Nike Run</h4>
+          <p>
+            Aplicaciones de fitness que rastrean rutas de ejercicio usando GPS. Calculan distancia, 
+            velocidad, elevación y permiten comparar rendimiento con otros usuarios.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: API
+       ======================================== -->
+  <section id="api" class="content-section">
+    <div class="section-header">
+      <h2>¿Qué es una API?</h2>
+      <p>Entendiendo las interfaces de programación de aplicaciones</p>
+    </div>
+    
+    <div class="info-card">
+      <h3>Definición de API</h3>
+      <p>
+        Una <strong>API (Application Programming Interface)</strong> es un conjunto de reglas, protocolos 
+        y herramientas que permite que diferentes aplicaciones de software se comuniquen entre sí. 
+        Funciona como un "mensajero" que toma solicitudes, le dice al sistema qué necesitas hacer, 
+        y luego devuelve la respuesta.
+      </p>
+      <p style="margin-top: 1rem;">
+        En el contexto de geolocalización, las APIs permiten que las aplicaciones accedan a servicios 
+        de mapas, coordenadas, direcciones y otra información geográfica sin tener que construir 
+        estos sistemas desde cero.
+      </p>
+    </div>
+    
+    <div class="info-card">
+      <h3>APIs de Geolocalización Populares</h3>
+      <ul>
+        <li><strong>Google Maps API:</strong> Mapas, geocodificación, rutas y lugares</li>
+        <li><strong>Mapbox API:</strong> Mapas personalizables y visualización de datos</li>
+        <li><strong>OpenStreetMap API:</strong> Datos de mapas de código abierto</li>
+        <li><strong>HERE Location API:</strong> Servicios de ubicación empresariales</li>
+        <li><strong>Geolocation API (Navegador):</strong> API nativa del navegador web</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: CÓMO GENERAR CLAVE API
+       ======================================== -->
+  <section id="generar-api" class="content-section">
+    <div class="section-header">
+      <h2>¿Cómo se Genera una Clave API?</h2>
+      <p>Guía paso a paso para obtener tu propia clave de API</p>
+    </div>
+    
+    <div class="api-steps">
+      <div class="api-step">
+        <h4>Selecciona un Proveedor de API</h4>
+        <p>
+          Primero, elige qué servicio de geolocalización deseas usar. Los más populares son 
+          Google Maps, Mapbox y OpenStreetMap. Cada uno tiene diferentes características, 
+          límites de uso gratuito y precios.
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Crea una Cuenta</h4>
+        <p>
+          Visita el sitio web del proveedor (por ejemplo, <code>cloud.google.com</code> para 
+          Google Maps) y regístrate con tu correo electrónico. Algunos proveedores pueden 
+          requerir verificación de tarjeta de crédito incluso para el tier gratuito.
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Accede a la Consola de Desarrolladores</h4>
+        <p>
+          Una vez dentro, busca la sección de "API" o "Credenciales". En Google, esto está en 
+          <code>console.cloud.google.com</code>. Aquí es donde gestionarás tus proyectos y 
+          claves de API.
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Crea un Nuevo Proyecto</h4>
+        <p>
+          Las APIs generalmente se organizan por proyectos. Crea uno nuevo con un nombre 
+          descriptivo como "Mi App de Geolocalización". Esto te ayudará a organizar múltiples 
+          aplicaciones si las tienes.
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Habilita las APIs Necesarias</h4>
+        <p>
+          Dentro de tu proyecto, activa las APIs específicas que necesitas. Por ejemplo: 
+          "Maps JavaScript API", "Geocoding API", "Places API", etc. No todas están habilitadas 
+          por defecto.
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Genera tu Clave API</h4>
+        <p>
+          Haz clic en "Crear credenciales" → "Clave de API". El sistema generará una clave 
+          alfanumérica única (ejemplo: <code>AIzaSyD123...abc456</code>). ¡Esta es tu clave!
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Configura Restricciones (Importante)</h4>
+        <p>
+          Por seguridad, restringe tu clave API. Puedes limitarla por dominio web, dirección IP, 
+          o aplicación móvil. También limita qué APIs puede usar. Esto previene uso no autorizado 
+          si alguien obtiene tu clave.
+        </p>
+      </div>
+      
+      <div class="api-step">
+        <h4>Integra la Clave en tu Aplicación</h4>
+        <p>
+          Copia tu clave y úsala en tu código. Para Google Maps, se vería así: 
+          <code>&lt;script src="https://maps.googleapis.com/maps/api/js?key=TU_CLAVE_API"&gt;&lt;/script&gt;</code>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: MAPA INTERACTIVO
+       ======================================== -->
+  <section id="mapa" class="content-section">
+    <div class="section-header">
+      <h2>Demostración Interactiva de Ubicación</h2>
+      <p>Explora diferentes tipos de ubicación con este mapa en vivo</p>
+    </div>
+    
+    <div id="map-container">
+      <div class="map-controls">
+        <button id="btn-my-location" class="map-btn">📍 Mi Ubicación</button>
+        <button id="btn-random-place" class="map-btn secondary">🎲 Lugar Aleatorio</button>
+        <button id="btn-satellite" class="map-btn">🛰️ Vista Satélite</button>
+      </div>
+      
+      <div id="map"></div>
+      
+      <div id="location-info" class="location-info">
+        <h4>ℹ️ Información de Ubicación</h4>
+        <p>Haz clic en "Mi Ubicación" para detectar tu posición actual, o haz clic en cualquier parte del mapa.</p>
+      </div>
+    </div>
+    
+    <div class="info-card" style="margin-top: 2rem;">
+      <h3>Diferentes Tipos de Ubicación Demostrados</h3>
+      <ul>
+        <li><strong>Ubicación del Usuario:</strong> Detectada mediante la Geolocation API del navegador (GPS/WiFi/Celular)</li>
+        <li><strong>Ubicación Manual:</strong> Seleccionada haciendo clic en el mapa (coordenadas específicas)</li>
+        <li><strong>Ubicaciones Predefinidas:</strong> Lugares famosos de México programados con coordenadas fijas</li>
+        <li><strong>Vista de Calles vs Satélite:</strong> Diferentes capas de visualización del mismo punto geográfico</li>
+        <li><strong>Círculo de Precisión:</strong> Muestra la exactitud de la ubicación detectada en metros</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================
+       FOOTER
+       ======================================== -->
+  <footer class="footer">
+    <p>&copy; 2026 Portafolio de Evidencias - Desarrollo Web 5to Semestre</p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+      Tecnologías: HTML5 Geolocation API, Leaflet.js, OpenStreetMap
+    </p>
+  </footer>
+
+  <!-- ========================================
+       SCRIPTS
+       ======================================== -->
+  
+  <!-- Leaflet JS para mapas -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+          crossorigin=""></script>
+  
+  <!-- Custom JavaScript -->
+  <script src="js/geolocalizacion.js"></script>
+
+</body>
+
+</html>

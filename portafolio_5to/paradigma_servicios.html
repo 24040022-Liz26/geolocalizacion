@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigma Orientado a Servicios | Portafolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/evidencia.css">
+</head>
+
+<body>
+    <nav class="top-nav" aria-label="Navegación principal">
+        <div class="nav-brand">Portafolio</div>
+        <div class="nav-links">
+            <a href="index.html#inicio">Inicio</a>
+            <a href="index.html#unidades">Unidades</a>
+            <a href="index.html#contacto">Contactos</a>
+        </div>
+    </nav>
+    <main class="page">
+        <header class="unit-detail-header">
+            <a class="back-link" href="unidad1.html" aria-label="Volver a Unidad 1">
+                &#8592; Volver a Unidad 1
+            </a>
+        </header>
+
+        <section class="evidence-hero">
+            <h1>Paradigma del Desarrollo<br>Orientado a Servicios</h1>
+            <p>Explorando la arquitectura que impulsa la nube, la interoperabilidad y las aplicaciones modernas
+                híbridas.</p>
+        </section>
+
+        <section class="topic-grid">
+            <!-- Cloud Definition -->
+            <div class="topic-card" style="grid-column: 1 / -1;">
+                <div class="card-icon">☁️</div>
+                <h2>Servicios que se Ofrecen en la Nube</h2>
+                <p style="color: #5c5c5c; line-height: 1.6;">
+                    La computación en la nube proporciona recursos tecnológicos a través de Internet, permitiendo
+                    acceder
+                    a servicios sin necesidad de infraestructura física propia.
+                </p>
+            </div>
+
+            <!-- IaaS -->
+            <div class="topic-card">
+                <span class="service-type-badge type-iaas" style="margin-bottom: 10px; font-size: 1rem;">IaaS</span>
+                <h3>Infraestructura como Servicio</h3>
+                <div class="card-content-block">
+                    <strong>¿Qué ofrece?</strong>
+                    <ul class="topic-list small-text">
+                        <li>Servidores virtuales</li>
+                        <li>Almacenamiento</li>
+                        <li>Redes</li>
+                        <li>Sistemas operativos</li>
+                    </ul>
+                </div>
+                <div class="card-content-block">
+                    <strong>Características:</strong>
+                    <ul class="topic-list small-text">
+                        <li>El proveedor gestiona el hardware</li>
+                        <li>El usuario administra SO y apps</li>
+                        <li>Alta flexibilidad y escalabilidad</li>
+                    </ul>
+                </div>
+                <div class="card-content-block">
+                    <strong>Ejemplos:</strong> Amazon EC2, Google Compute Engine, Azure VM.
+                </div>
+                <div class="card-content-block highlight-text">
+                    <strong>Ideal para:</strong> Administradores de sistemas, Proyectos con control total.
+                </div>
+            </div>
+
+            <!-- PaaS -->
+            <div class="topic-card">
+                <span class="service-type-badge type-paas" style="margin-bottom: 10px; font-size: 1rem;">PaaS</span>
+                <h3>Plataforma como Servicio</h3>
+                <div class="card-content-block">
+                    <strong>¿Qué ofrece?</strong>
+                    <ul class="topic-list small-text">
+                        <li>Entorno de desarrollo completo</li>
+                        <li>Herramientas, BD, Middleware</li>
+                    </ul>
+                </div>
+                <div class="card-content-block">
+                    <strong>Características:</strong>
+                    <ul class="topic-list small-text">
+                        <li>No gestiona hardware ni SO</li>
+                        <li>Enfoque solo en el código</li>
+                        <li>Reduce tiempos de desarrollo</li>
+                    </ul>
+                </div>
+                <div class="card-content-block">
+                    <strong>Ejemplos:</strong> Google App Engine, Heroku, Azure App Services.
+                </div>
+                <div class="card-content-block highlight-text">
+                    <strong>Ideal para:</strong> Desarrolladores de software, Equipos de apps web.
+                </div>
+            </div>
+
+            <!-- SaaS -->
+            <div class="topic-card">
+                <span class="service-type-badge type-saas" style="margin-bottom: 10px; font-size: 1rem;">SaaS</span>
+                <h3>Software como Servicio</h3>
+                <div class="card-content-block">
+                    <strong>¿Qué ofrece?</strong>
+                    <ul class="topic-list small-text">
+                        <li>Apps listas para usar vía Internet</li>
+                        <li>No requiere instalación local</li>
+                    </ul>
+                </div>
+                <div class="card-content-block">
+                    <strong>Características:</strong>
+                    <ul class="topic-list small-text">
+                        <li>Acceso desde navegador</li>
+                        <li>Actualizaciones automáticas</li>
+                        <li>Pago por suscripción/uso</li>
+                    </ul>
+                </div>
+                <div class="card-content-block">
+                    <strong>Ejemplos:</strong> Google Drive, Microsoft 365, Gmail, Dropbox.
+                </div>
+                <div class="card-content-block highlight-text">
+                    <strong>Ideal para:</strong> Usuarios finales, Empresas (soluciones rápidas).
+                </div>
+            </div>
+        </section>
+
+        <!-- SOA Characteristics Section -->
+        <h2 class="section-title">Características de Aplicaciones SOA</h2>
+        <section class="topic-grid">
+            <div class="topic-card" style="grid-column: 1 / -1;">
+                <p>Las aplicaciones orientadas a servicios se basan en la arquitectura SOA, donde funcionalidades se
+                    dividen en servicios independientes comunicados por red.</p>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <strong>Servicios independientes</strong>
+                        <p class="small-desc">Autónomos. Desarrollo y cambios sin afectar otros servicios. Facilita
+                            mantenimiento.</p>
+                    </div>
+                    <div>
+                        <strong>Interoperabilidad</strong>
+                        <p class="small-desc">Comunicación entre distintos lenguajes/plataformas. Estándares abiertos
+                            (HTTP, XML, JSON).</p>
+                    </div>
+                    <div>
+                        <strong>Reutilización</strong>
+                        <p class="small-desc">Un servicio usado por múltiples apps. Reduce duplicación y costos.</p>
+                    </div>
+                    <div>
+                        <strong>Bajo acoplamiento</strong>
+                        <p class="small-desc">Sin dependencia directa. Comunicación vía interfaces. Flexibilidad.</p>
+                    </div>
+                    <div>
+                        <strong>Descubrimiento</strong>
+                        <p class="small-desc">Registro y localización fácil de servicios.</p>
+                    </div>
+                    <div>
+                        <strong>Escalabilidad & Seguridad</strong>
+                        <p class="small-desc">Escalado individual. Seguridad propia (auth, cifrado).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mashup Section -->
+        <section class="mashup-section">
+            <div class="mashup-content">
+                <h2>Aplicaciones Web Híbridas (Mashup)</h2>
+                <div class="highlight-box" style="margin-bottom: 20px; margin-top: 0;">
+                    <strong>Concepto:</strong>
+                    <p>Aplicaciones que combinan datos, servicios o funcionalidades de múltiples fuentes web (internas y
+                        externas) para crear una nueva aplicación con mayor valor funcional. Integran APIs, Servicios
+                        Web y datos en una sola interfaz.</p>
+                </div>
+
+                <h3>Características:</h3>
+                <ul class="topic-list">
+                    <li><strong>Integración de múltiples fuentes:</strong> Datos internos y externos.</li>
+                    <li><strong>Uso de APIs:</strong> REST/SOAP. Consumo de servicios externos (Mapas, Redes).</li>
+                    <li><strong>Arquitectura flexible:</strong> Agregar/quitar servicios fácilmente.</li>
+                    <li><strong>Reutilización:</strong> Aprovechan lo existente. Reducen costos/tiempo.</li>
+                    <li><strong>Interfaz unificada:</strong> Mejor experiencia de usuario.</li>
+                    <li><strong>Web & Dinámica:</strong> Navegador, HTML/JS. Actualización en tiempo real.</li>
+                </ul>
+            </div>
+            <div class="mashup-visual">
+                <h3>Ejemplo Mashup</h3>
+                <p>Una aplicación que combina Google Maps + Tráfico en Real + Ubicaciones de Restaurantes.</p>
+                <div class="tech-pill-container" style="justify-content: center; margin-top: 20px;">
+                    <span class="tech-pill">Google Maps API</span>
+                    <span class="tech-pill">Datos Tráfico</span>
+                    <span class="tech-pill">Restaurantes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOA Architecture Main Section -->
+        <hr style="border: 0; border-top: 1px solid #eef2e6; margin: 60px 0;">
+
+        <section class="evidence-hero"
+            style="background: none; border: none; text-align: left; padding: 0; margin-bottom: 30px;">
+            <h2 style="font-size: 2.2rem; color: #3e4c2b; margin-bottom: 10px;">Arquitectura Orientada a Servicios (SOA)
+            </h2>
+            <p>Estilo de arquitectura donde las funcionalidades se organizan como servicios independientes,
+                reutilizables y accesibles por red mediante interfaces bien definidas. Cada servicio es una función de
+                negocio específica.</p>
+        </section>
+
+        <section class="topic-grid">
+            <!-- Principles -->
+            <div class="topic-card">
+                <div class="card-icon">📐</div>
+                <h2>Principios de Diseño</h2>
+                <ul class="topic-list">
+                    <li><strong>Contrato Estandarizado:</strong> Acuerdos de comunicación claros.</li>
+                    <li><strong>Abstracción:</strong> Ocultar lógica interna.</li>
+                    <li><strong>Reutilización:</strong> Lógica agnóstica al contexto.</li>
+                    <li><strong>Autonomía:</strong> Control del entorno propio.</li>
+                    <li><strong>Sin Estado:</strong> No retiene info del cliente.</li>
+                    <li><strong>Descubrimiento:</strong> Capacidad de ser hallados.</li>
+                    <li><strong>Composición:</strong> Crear procesos complejos desde servicios simples.</li>
+                </ul>
+            </div>
+
+            <!-- Standards XML/SOAP -->
+            <div class="topic-card">
+                <div class="card-icon">📜</div>
+                <h2>Estándares: XML & SOAP</h2>
+                <div class="standard-item">
+                    <span class="service-type-badge type-iaas">XML</span>
+                    <p class="small-desc"><strong>eXtensible Markup Language:</strong> Estructura y transporte de datos.
+                        Legible, independiente. Base de SOAP/WSDL.</p>
+                </div>
+                <div class="standard-item" style="margin-top: 15px;">
+                    <span class="service-type-badge type-paas">SOAP</span>
+                    <p class="small-desc"><strong>Simple Object Access Protocol:</strong> Protocolo estricto basado en
+                        XML. Alta seguridad. Integración empresarial.</p>
+                </div>
+            </div>
+
+            <!-- Standards WSDL/UDDI -->
+            <div class="topic-card">
+                <div class="card-icon">📒</div>
+                <h2>Estándares: WSDL & UDDI</h2>
+                <div class="standard-item">
+                    <span class="service-type-badge type-saas">WSDL</span>
+                    <p class="small-desc"><strong>Web Services Description Language:</strong> Contrato XML. Define
+                        operaciones y ubicación. Documentación automática.</p>
+                </div>
+                <div class="standard-item" style="margin-top: 15px;">
+                    <span class="service-type-badge type-iaas">UDDI</span>
+                    <p class="small-desc"><strong>Universal Description, Discovery and Integration:</strong>
+                        Directorio/Registro. Publicación y búsqueda de servicios.</p>
+                </div>
+            </div>
+
+            <!-- Standard REST -->
+            <div class="topic-card">
+                <div class="card-icon">⚡</div>
+                <h2>Estándar: REST</h2>
+                <span class="service-type-badge type-saas">REST</span>
+                <p><strong>Representational State Transfer</strong></p>
+                <div class="card-content-block">
+                    <strong>Características:</strong>
+                    <ul class="topic-list small-text">
+                        <li>Usa HTTP (GET, POST, PUT, DELETE)</li>
+                        <li>JSON o XML</li>
+                        <li>Ligero, flexible, stateless</li>
+                    </ul>
+                </div>
+                <div class="card-content-block highlight-text">
+                    <strong>Uso:</strong> APIs modernas, Web y Móvil.
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-copyright">
+                &copy; 2026 Portafolio de Evidencias - Paradigma SOA
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>
